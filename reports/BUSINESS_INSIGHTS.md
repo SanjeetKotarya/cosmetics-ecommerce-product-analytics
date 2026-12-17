@@ -42,6 +42,14 @@ The November 1 cohort looks higher (**11.99%, 6.84%, 3.88%**). Because the data 
 
 **Business implication:** The measured unweighted mean Day 1 activity retention is about 6.4% for users first observed from Nov 8 onward. Follow up with segmented cohorts if acquisition source or device becomes available, and build purchase-based cohorts to measure repeat purchasing. These are all-event activity rates, not repeat-purchase rates, and the extract cannot distinguish truly new users from returning users.
 
+### 6. Higher-priced product-session pairs were less likely to reach cart
+
+In the product-within-session analysis, view-to-cart rates were **12.04%** below 5, **10.45%** from 5 to 10, **8.48%** from 10 to 20, and **5.19%** at 20 or more. Cart-to-purchase rates ranged from **15.97% to 19.06%** and did not follow the same downward pattern.
+
+**Interpretation limit:** These are unadjusted product-session rates, not session-level conversion rates. The dataset does not establish that price caused the difference; product mix, brand, availability, and other factors may differ across bands. Values are source price units, with no confirmed currency.
+
+**Business implication:** Treat the pattern as a hypothesis for a controlled product-page or pricing experiment. Measure view-to-cart and cart-to-purchase by band, while controlling or stratifying for brand, month, and product availability.
+
 ## Data quality affects decisions
 
 - Only **1.25%** of purchase events have category metadata. Category-level conclusions are not reliable for the full purchase population.
@@ -54,9 +62,10 @@ The November 1 cohort looks higher (**11.99%, 6.84%, 3.88%**). Because the data 
 
 ## Recommended next steps
 
-1. Investigate the exact-row matches against source/export behavior before deciding whether any records should be excluded.
-2. Improve category and brand metadata coverage; quantify coverage in any business-facing report.
-3. Add device, traffic-source, inventory, and promotion context to investigate funnel and monthly changes.
-4. Build purchase-based cohorts if the retention KPI is intended to mean repeat purchasing.
-5. Validate event-level price against order-level revenue and quantity data before using financial labels.
-6. Track funnel conversion and retention over more months to distinguish persistent patterns from short-term variation.
+1. Test product-page changes for higher-priced items; compare view-to-cart and cart-to-purchase rates by price band and validate the effect in a controlled experiment.
+2. Investigate the exact-row matches against source/export behavior before deciding whether any records should be excluded.
+3. Improve category and brand metadata coverage; quantify coverage in any business-facing report.
+4. Add device, traffic-source, inventory, and promotion context to investigate funnel and monthly changes.
+5. Build purchase-based cohorts if the retention KPI is intended to mean repeat purchasing.
+6. Validate event-level price against order-level revenue and quantity data before using financial labels.
+7. Track funnel conversion and retention over more months to distinguish persistent patterns from short-term variation.

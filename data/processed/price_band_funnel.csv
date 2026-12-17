@@ -1,0 +1,5 @@
+price_band,viewed_product_sessions,carted_product_sessions,purchased_product_sessions,view_to_cart_pct,cart_to_purchase_pct
+1: under 5,1644965,198105,31629,12.04,15.97
+2: 5 to 10,811111,84780,13556,10.45,15.99
+3: 10 to 20,414700,35172,6704,8.48,19.06
+4: 20+,394291,20467,3819,5.19,18.66

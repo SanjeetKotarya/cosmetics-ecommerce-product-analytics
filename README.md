@@ -6,9 +6,18 @@ Product analytics project using the REES46 Cosmetics Shop event data for Novembe
 
 - **8,169,123 events** from **681,661 distinct users** across the two source files.
 - **Strict same-session funnel:** 1,676,183 view sessions, 272,008 cart sessions, and 42,304 purchase sessions (view, then cart, then purchase within one session); the strict same-session view-to-purchase rate is **2.52%**.
+- **Price-band funnel (product within session):** view-to-cart rates range from **12.04%** for product-session pairs under 5 to **5.19%** for pairs priced 20+. This is a descriptive product-session comparison, not the session-level funnel above.
 - **Recorded purchase-event revenue:** 2,608,641.75 source units across 535,593 purchase events. The source does not specify a currency.
 - December recorded revenue was **29.6% lower** than November; purchase events were **33.9% lower** and daily average product views were **19.4% lower**.
 - **Activity retention for users first observed from Nov 8 onward:** unweighted cohort means are **6.44% on Day 1 (53 cohorts), 1.86% on Day 7 (47), and 0.83% on Day 30 (24)**. These are not verified new-customer retention rates; the extract has no acquisition date. See the chart below.
+
+## Priority recommendations
+
+These are testable next steps, not causal conclusions from the observational data:
+
+1. **Test product-page changes for higher-priced items.** Compare a randomized treatment and control; track view-to-cart and cart-to-purchase rates by price band, alongside recorded revenue per product-session.
+2. **Investigate December's decline.** Reconcile daily views, purchase events, and recorded revenue against promotion, inventory, and tracking records before attributing a cause.
+3. **Improve measurement quality.** Increase brand/category and order-level metadata coverage; track field completeness and reconcile event-price totals to verified order revenue before using financial labels.
 
 ![Dashboard](docs/dashboard.png)
 
@@ -21,8 +30,10 @@ See the [project report](reports/PROJECT_REPORT.md) for methods and limitations 
 ```text
 .
 ├── data/
-│   ├── processed/                 # Small CSV exports used by Power BI
+│   ├── processed/                 # Small CSV exports used by Power BI, including price_band_funnel.csv
 │   └── raw/                       # Local source CSVs; intentionally not tracked
+├── sql/
+│   └── price_band_funnel.sql
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_funnel_analysis.ipynb
@@ -51,7 +62,7 @@ The source is identified in the dashboard as **REES46 E-commerce Events History 
    python -m pip install -r requirements.txt
    ```
 
-4. Obtain the two source CSVs from the original dataset provider, following its applicable terms and license. Place them in `data/raw/` with these exact names:
+4. Download the **eCommerce Events History in Cosmetics Shop** dataset from [Kaggle](https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-cosmetics-shop), following the provider's current terms and license. Place the November and December 2019 source CSVs in `data/raw/` with these exact names:
 
    ```text
    data/raw/2019-Nov.csv
@@ -66,11 +77,17 @@ The source is identified in the dashboard as **REES46 E-commerce Events History 
    ```
 
 6. Run the notebooks in order: data exploration, funnel analysis, retention analysis, product performance, then validation checks. The analysis notebooks export CSVs to `data/processed/`.
-7. Open `PowerBi/dashboard.pbix` in Power BI Desktop to view the dashboard. The report uses the processed exports; refresh or reconfigure data sources as needed for your local setup.
+7. Open `PowerBi/dashboard.pbix` in Power BI Desktop to view the dashboard. The price-band export is generated separately; add it as a Power BI source if you want to visualize this analysis in the report.
+8. Reproduce the price-band analysis from the repository root and regenerate its Power BI-ready export:
+
+   ```bash
+   python -c "from pathlib import Path; import duckdb; duckdb.connect().execute(Path('sql/price_band_funnel.sql').read_text()).df().to_csv('data/processed/price_band_funnel.csv', index=False)"
+   ```
 
 ## Metric definitions
 
 - **Funnel (strict, same-session):** A session is a `(user_id, user_session)` pair. It qualifies as *view* with a product view, as *cart* only if a cart event follows the first view, and as *purchase* only if a purchase follows that cart, all in the same session. Rates use view sessions or cart sessions as the denominator.
+- **Price-band funnel:** Each observation is a `(user_id, user_session, product_id)` combination with a positive median event price and at least one view. A session can contribute multiple observations. The cart and purchase counts require timestamps at or after the preceding funnel event; rates are product-session rates and should not be compared directly with the session-level funnel.
 - **Retention:** Cohort date is each user's first observed activity date in the two-month extract. Subsequent activity includes any event type, not purchases alone. Retention is therefore **activity retention**, not repeat-purchase retention. Results for cohorts from Nov 8 onward are shown as a sensitivity analysis for possible left-censoring in the first week; the data cannot identify which users are genuinely new.
 - **Revenue:** Sum of recorded `price` values on purchase events. The source does not provide a confirmed currency or a quantity field, so this should not be interpreted as verified GMV, order value, or units sold.
 - **Monthly buyers:** `unique_buyers` is distinct users within each month. Summing monthly values double-counts users active in both months.

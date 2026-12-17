@@ -18,7 +18,7 @@ How did users move from product discovery to purchase, how did activity change a
 - **Files:** `data/raw/2019-Nov.csv` and `data/raw/2019-Dec.csv`.
 - **Event attributes used:** event time and type, product, category, brand, price, user, and session identifiers.
 - **Tools:** DuckDB SQL, pandas, NumPy, Matplotlib, Seaborn, Jupyter, and Power BI.
-- **Analysis workflow:** exploration → funnel → retention → product performance.
+- **Analysis workflow:** exploration → session funnel and price-band SQL → retention → product performance → validation checks.
 
 ## Methodology
 
@@ -50,6 +50,10 @@ This measures **activity retention across all event types**, not repeat-purchase
 
 Purchase events are aggregated by month, brand, and product. Recorded revenue is calculated as the sum of `price` on purchase events; average price is the mean price per purchase event. The product and brand exports are top-20 lists, ranked by revenue or purchase volume as indicated by the export.
 
+### Price-band funnel
+
+The price-band query groups events by `(user_id, user_session, product_id)`, uses median positive event price for the group, and retains groups with a product view. Cart and purchase events are counted only when their timestamps are at or after the preceding funnel event. Since a session may contain multiple products, these are product-session observations, not the session-level funnel units reported above.
+
 ## Results
 
 ### Funnel
@@ -63,6 +67,17 @@ Purchase events are aggregated by month, brand, and product. Recorded revenue is
 About 84% of sessions are lost at each step (83.8% before cart, 84.4% between cart and purchase). Most view sessions do not reach the cart stage in absolute terms, but the *percentage* lost is nearly the same at both steps.
 
 **Interpretation limit:** the funnel is strict and same-session. The November analysis reports 31,524 distinct buyers and 15,234 distinct users meeting the strict sequence (about 48% of those buyers). This difference does not establish why other buyers were not captured; they may have had a different event path or missing events, among other possibilities. Cross-session attribution has not been measured, so 2.52% should be reported only as the strict same-session rate, not as the shop's overall conversion or a proven lower bound.
+
+### Price-band funnel (product within session)
+
+| Median price band (source units) | Viewed product-sessions | Carted | Purchased | View-to-cart | Cart-to-purchase |
+|---|---:|---:|---:|---:|---:|
+| Under 5 | 1,644,965 | 198,105 | 31,629 | 12.04% | 15.97% |
+| 5 to 10 | 811,111 | 84,780 | 13,556 | 10.45% | 15.99% |
+| 10 to 20 | 414,700 | 35,172 | 6,704 | 8.48% | 19.06% |
+| 20+ | 394,291 | 20,467 | 3,819 | 5.19% | 18.66% |
+
+View-to-cart is lower in higher price bands in this unadjusted comparison, while cart-to-purchase rates are between 15.97% and 19.06%. This is descriptive and does not show that price caused the difference; product mix and other factors may vary by band. Do not compare these rates directly with the session-level funnel.
 
 ### Monthly sales and purchase activity
 
@@ -105,12 +120,13 @@ These are activity-based rates. They should not be described as the percentage o
 
 ## Interpretation and recommendations
 
-1. Test one change at each funnel step rather than assuming one is the problem. The loss is about 84% at both steps, so a one-point gain at either is worth about the same: +1 point view-to-cart adds roughly 16,800 cart sessions and about 2,600 purchase sessions (+6.2%), and +1 point cart-to-purchase adds about 2,700 (+6.4%) over the two months, holding the other rate constant. Pick the step that is cheaper to test (for example product-page content or cart reminders for view-to-cart, checkout friction for cart-to-purchase) and measure it with an A/B test.
-2. Compare November and December at daily level and validate business context such as promotions, inventory, and collection changes before explaining the decrease.
-3. Improve product-category metadata before using category-level results for assortment or merchandising decisions.
-4. Monitor brand coverage and avoid interpreting missing brand as zero performance.
-5. If repeat purchasing is the business question, create a separate purchase-based cohort definition using first purchase date and subsequent purchase activity. The current unweighted Day 1 activity mean is 6.44% for first-observed cohorts from Nov 8 onward; do not describe this as new-user retention without acquisition dates.
-6. Confirm the currency and whether each event's `price` represents the intended revenue measure before reporting financial results as currency, GMV, or order value.
+1. Treat the price-band difference as a hypothesis: run a controlled product-page experiment for higher-priced items and track view-to-cart, cart-to-purchase, and recorded revenue by band.
+2. Test changes at both session-funnel steps rather than assuming one is the problem. A one-point gain at either step is worth about 2,600-2,700 purchase sessions over the two months, holding the other rate constant.
+3. Compare November and December at daily level and validate business context such as promotions, inventory, and collection changes before explaining the decrease.
+4. Improve product-category metadata before using category-level results for assortment or merchandising decisions.
+5. Monitor brand coverage and avoid interpreting missing brand as zero performance.
+6. If repeat purchasing is the business question, create a separate purchase-based cohort definition using first purchase date and subsequent purchase activity. The current unweighted Day 1 activity mean is 6.44% for first-observed cohorts from Nov 8 onward; do not describe this as new-user retention without acquisition dates.
+7. Confirm the currency and whether each event's `price` represents the intended revenue measure before reporting financial results as currency, GMV, or order value.
 
 ## Limitations
 
@@ -125,8 +141,9 @@ These are activity-based rates. They should not be described as the percentage o
 - The funnel is strict and same-session; cross-session attribution has not been measured, and the 2.52% rate is not a verified overall conversion rate.
 - The extract is left-censored at Nov 1. First-observed users may include existing customers, but acquisition status is unavailable; excluding the first week does not verify that later cohorts are new.
 - Results are observational and cannot establish why conversion or sales changed.
+- Price-band rates use product-session observations; they are not session conversion rates and are not adjusted for product mix, brand, inventory, or other confounders.
 - Raw data source license and redistribution terms should be verified before publishing the dataset or derivative data.
 
 ## Reproducibility
 
-Install dependencies from `requirements.txt`, place the two raw CSV files in `data/raw/`, and run the notebooks in numerical order (01 to 05) from the `notebooks/` directory. See the root [README](../README.md) for setup and repository details.
+Install dependencies from `requirements.txt`, place the two raw CSV files in `data/raw/`, and run notebooks 01 to 05 from the `notebooks/` directory. To reproduce the separate price-band export, run the command in the root [README](../README.md) from the repository root.
