@@ -46,9 +46,13 @@ The November 1 cohort looks higher (**11.99%, 6.84%, 3.88%**). Because the data 
 
 View-to-cart rates declined across price bands in both months: from **12.51%** below 5 to **5.57%** at 20 or more in November, and from **11.43%** to **4.77%** in December. December's view-to-cart rate was lower than November's in every price band. Cart-to-purchase rates ranged from **16.04% to 18.32%** in November and **15.74% to 19.99%** in December; they did not follow the same downward pattern.
 
+Across all bands, viewed product-sessions fell **16.5%** (1,780,545 to 1,486,301) and purchased product-sessions fell **24.4%** (31,693 to 23,967). Aggregate view-to-cart declined from **10.84% to 9.79%**, while cart-to-purchase stayed near **16.4%** (16.42% to 16.48%).
+
 **Interpretation limit:** These are unadjusted product-session rates, not session-level conversion rates. The dataset does not establish that price caused the difference; product mix, brand, availability, and other factors may differ across bands. Values are source price units, with no confirmed currency.
 
-**Business implication:** Treat the pattern as a hypothesis for a controlled product-page or pricing experiment. Measure view-to-cart and cart-to-purchase by band, while controlling or stratifying for brand and product availability.
+For scale, if December's view-to-cart rate in the 20+ band improved by one percentage point and cart-to-purchase stayed at its observed 19.72%, that would imply about **374 additional purchased product-sessions**. This is an illustrative scenario, not a forecast.
+
+**Business implication:** Treat the pattern as a hypothesis for a controlled product-page experiment for 20+ source-price items. Use view-to-cart as the primary metric and cart-to-purchase as a guardrail, while controlling or stratifying for brand and product availability.
 
 ## Data quality affects decisions
 
@@ -62,7 +66,7 @@ View-to-cart rates declined across price bands in both months: from **12.51%** b
 
 ## Recommended next steps
 
-1. Test product-page changes for higher-priced items; compare view-to-cart and cart-to-purchase rates by price band and validate the effect in a controlled experiment.
+1. A/B test product-page changes for 20+ source-price items; use view-to-cart as the primary metric and cart-to-purchase as a guardrail. Treat the estimated 374-purchase-session lift as a scenario, not a forecast.
 2. Investigate the exact-row matches against source/export behavior before deciding whether any records should be excluded.
 3. Improve category and brand metadata coverage; quantify coverage in any business-facing report.
 4. Add device, traffic-source, inventory, and promotion context to investigate funnel and monthly changes.

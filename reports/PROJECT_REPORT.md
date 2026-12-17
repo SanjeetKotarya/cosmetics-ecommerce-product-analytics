@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-This project analyzes two months of e-commerce event data from the REES46 Cosmetics Shop dataset. It uses DuckDB and Python notebooks to explore user behavior, build a sequential session funnel, calculate daily cohort activity retention, and summarize sales and product performance. Results are presented in a Power BI dashboard.
+This project analyzes two months of e-commerce event data from the REES46 Cosmetics Shop dataset. It uses DuckDB and Python notebooks to explore user behavior, build a sequential session funnel, calculate daily cohort activity retention, and summarize sales and product performance. Results are presented in a Power BI dashboard and selected static figures in the README.
 
 The dataset contains **8,169,123 events** and **681,661 distinct users**. Across November and December 2019, there are **535,593 purchase events** with recorded price totaling **2,608,641.75 source units**. The source does not identify a currency.
 
@@ -83,6 +83,10 @@ About 84% of sessions are lost at each step (83.8% before cart, 84.4% between ca
 
 View-to-cart rates were lower for higher price bands in both months, and were lower in December than November within every band. Cart-to-purchase rates did not follow the same downward pattern. These are descriptive product-session comparisons; they do not show that price caused the difference and should not be compared directly with the session-level funnel.
 
+Across price bands, viewed product-sessions fell from **1,780,545** in November to **1,486,301** in December (**−16.5%**), and purchased product-sessions fell from **31,693** to **23,967** (**−24.4%**). Aggregate product-session view-to-cart declined from **10.84%** to **9.79%**, while cart-to-purchase stayed near **16.4%** (**16.42%** and **16.48%**).
+
+For the December 20+ price band, a one-percentage-point increase in view-to-cart would imply about **374 additional purchased product-sessions** if the observed cart-to-purchase rate stayed constant. This is an illustrative scenario, not a forecast or causal estimate.
+
 ### Monthly sales and purchase activity
 
 | Month | Purchase events | Monthly distinct buyers | Recorded revenue (source units) | Average purchase-event price |
@@ -124,7 +128,7 @@ These are activity-based rates. They should not be described as the percentage o
 
 ## Interpretation and recommendations
 
-1. Treat the price-band difference as a hypothesis: run a controlled product-page experiment for higher-priced items and track view-to-cart, cart-to-purchase, and recorded revenue by band.
+1. Treat the price-band difference as a hypothesis: A/B test product-page changes for 20+ source-price items, using view-to-cart as the primary metric and cart-to-purchase as a guardrail. Track performance by band and month. The 1-point scenario above is not a forecast.
 2. Test changes at both session-funnel steps rather than assuming one is the problem. A one-point gain at either step is worth about 2,600-2,700 purchase sessions over the two months, holding the other rate constant.
 3. Compare November and December at daily level and validate business context such as promotions, inventory, and collection changes before explaining the decrease.
 4. Improve product-category metadata before using category-level results for assortment or merchandising decisions.

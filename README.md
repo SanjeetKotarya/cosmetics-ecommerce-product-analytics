@@ -6,7 +6,7 @@ Product analytics project using the REES46 Cosmetics Shop event data for Novembe
 
 - **8,169,123 events** from **681,661 distinct users** across the two source files.
 - **Strict same-session funnel:** 1,676,183 view sessions, 272,008 cart sessions, and 42,304 purchase sessions (view, then cart, then purchase within one session); the strict same-session view-to-purchase rate is **2.52%**.
-- **Monthly price-band funnel (product within session):** higher-priced product-session pairs had lower view-to-cart rates in both months: **12.51% to 5.57%** across the lowest-to-highest bands in November and **11.43% to 4.77%** in December. This is descriptive, not the session-level funnel above.
+- **Monthly price-band funnel (product within session):** viewed product-sessions fell **16.5%** from November to December and purchased product-sessions fell **24.4%**. Aggregate view-to-cart declined from **10.84% to 9.79%**, while cart-to-purchase remained near **16.4%**. Higher-priced pairs had lower view-to-cart rates in both months: **12.51% to 5.57%** in November and **11.43% to 4.77%** in December. These descriptive product-session rates are not the session-level funnel above.
 - **Recorded purchase-event revenue:** 2,608,641.75 source units across 535,593 purchase events. The source does not specify a currency.
 - December recorded revenue was **29.6% lower** than November; purchase events were **33.9% lower** and daily average product views were **19.4% lower**.
 - **Activity retention for users first observed from Nov 8 onward:** unweighted cohort means are **6.44% on Day 1 (53 cohorts), 1.86% on Day 7 (47), and 0.83% on Day 30 (24)**. These are not verified new-customer retention rates; the extract has no acquisition date. See the chart below.
@@ -15,11 +15,13 @@ Product analytics project using the REES46 Cosmetics Shop event data for Novembe
 
 These are testable next steps, not causal conclusions from the observational data:
 
-1. **Test product-page changes for higher-priced items.** Compare a randomized treatment and control; track view-to-cart and cart-to-purchase rates by price band, alongside recorded revenue per product-session.
-2. **Investigate December's decline.** Reconcile daily views, purchase events, and recorded revenue against promotion, inventory, and tracking records before attributing a cause.
+1. **Test product-page changes for items in the 20+ source-price band.** A/B test reviews, clearer benefits, or bundle offers. Primary metric: view-to-cart rate; guardrail: cart-to-purchase rate. In December, a one-percentage-point view-to-cart lift would imply about **370 additional purchased product-sessions** if cart-to-purchase stayed at its observed rate. This is an illustrative scenario, not a forecast.
+2. **Investigate December traffic by source and campaign.** Join this dataset to marketing or analytics data; source and campaign attribution are not included here.
 3. **Improve measurement quality.** Increase brand/category and order-level metadata coverage; track field completeness and reconcile event-price totals to verified order revenue before using financial labels.
 
 ![Dashboard](docs/dashboard.png)
+
+![Monthly price-band funnel rates](docs/price_band_funnel.png)
 
 ![Retention by cohort date](docs/retention_warmup.png)
 
@@ -76,7 +78,7 @@ The source is identified in the dashboard as **REES46 E-commerce Events History 
    ```
 
 6. Run notebooks 01–05 in order: data exploration, funnel analysis, retention analysis, product performance, then validation checks. They export CSVs to `data/processed/`.
-7. Open `PowerBi/dashboard.pbix` in Power BI Desktop to view the dashboard. Notebook 06 generates the price-band CSV; add it as a Power BI source if you want to visualize this analysis in the report.
+7. Open `PowerBi/dashboard.pbix` in Power BI Desktop to view the dashboard. The monthly price-band chart is embedded in this README, so the existing dashboard does not need to be changed; import the CSV into Power BI only if you later want interactive filtering.
 8. Run `06_price_band_funnel.ipynb` from the `notebooks/` directory to compare November and December price-band rates and regenerate `data/processed/price_band_funnel.csv`.
 
 ## Metric definitions
