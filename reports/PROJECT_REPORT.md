@@ -18,7 +18,7 @@ How did users move from product discovery to purchase, how did activity change a
 - **Files:** `data/raw/2019-Nov.csv` and `data/raw/2019-Dec.csv`.
 - **Event attributes used:** event time and type, product, category, brand, price, user, and session identifiers.
 - **Tools:** DuckDB SQL, pandas, NumPy, Matplotlib, Seaborn, Jupyter, and Power BI.
-- **Analysis workflow:** exploration → session funnel and price-band SQL → retention → product performance → validation checks.
+- **Analysis workflow:** exploration → session funnel → retention → product performance → validation checks → monthly price-band funnel notebook.
 
 ## Methodology
 
@@ -52,7 +52,7 @@ Purchase events are aggregated by month, brand, and product. Recorded revenue is
 
 ### Price-band funnel
 
-The price-band query groups events by `(user_id, user_session, product_id)`, uses median positive event price for the group, and retains groups with a product view. Cart and purchase events are counted only when their timestamps are at or after the preceding funnel event. Since a session may contain multiple products, these are product-session observations, not the session-level funnel units reported above.
+The notebook groups events by month, `(user_id, user_session, product_id)`, uses median positive event price for the group, and retains groups with a product view. Cart and purchase events are counted only when their timestamps are at or after the preceding funnel event. Since a session may contain multiple products, these are product-session observations, not the session-level funnel units reported above.
 
 ## Results
 
@@ -68,16 +68,20 @@ About 84% of sessions are lost at each step (83.8% before cart, 84.4% between ca
 
 **Interpretation limit:** the funnel is strict and same-session. The November analysis reports 31,524 distinct buyers and 15,234 distinct users meeting the strict sequence (about 48% of those buyers). This difference does not establish why other buyers were not captured; they may have had a different event path or missing events, among other possibilities. Cross-session attribution has not been measured, so 2.52% should be reported only as the strict same-session rate, not as the shop's overall conversion or a proven lower bound.
 
-### Price-band funnel (product within session)
+### Monthly price-band funnel (product within session)
 
-| Median price band (source units) | Viewed product-sessions | Carted | Purchased | View-to-cart | Cart-to-purchase |
-|---|---:|---:|---:|---:|---:|
-| Under 5 | 1,644,965 | 198,105 | 31,629 | 12.04% | 15.97% |
-| 5 to 10 | 811,111 | 84,780 | 13,556 | 10.45% | 15.99% |
-| 10 to 20 | 414,700 | 35,172 | 6,704 | 8.48% | 19.06% |
-| 20+ | 394,291 | 20,467 | 3,819 | 5.19% | 18.66% |
+| Month | Median price band (source units) | Viewed product-sessions | Carted | Purchased | View-to-cart | Cart-to-purchase |
+|---|---|---:|---:|---:|---:|---:|
+| November | Under 5 | 919,842 | 115,116 | 18,547 | 12.51% | 16.11% |
+| November | 5 to 10 | 434,083 | 47,027 | 7,543 | 10.83% | 16.04% |
+| November | 10 to 20 | 221,846 | 19,516 | 3,576 | 8.80% | 18.32% |
+| November | 20+ | 204,774 | 11,409 | 2,027 | 5.57% | 17.77% |
+| December | Under 5 | 725,932 | 82,997 | 13,060 | 11.43% | 15.74% |
+| December | 5 to 10 | 377,527 | 37,741 | 5,992 | 10.00% | 15.88% |
+| December | 10 to 20 | 193,101 | 15,656 | 3,129 | 8.11% | 19.99% |
+| December | 20+ | 189,741 | 9,057 | 1,786 | 4.77% | 19.72% |
 
-View-to-cart is lower in higher price bands in this unadjusted comparison, while cart-to-purchase rates are between 15.97% and 19.06%. This is descriptive and does not show that price caused the difference; product mix and other factors may vary by band. Do not compare these rates directly with the session-level funnel.
+View-to-cart rates were lower for higher price bands in both months, and were lower in December than November within every band. Cart-to-purchase rates did not follow the same downward pattern. These are descriptive product-session comparisons; they do not show that price caused the difference and should not be compared directly with the session-level funnel.
 
 ### Monthly sales and purchase activity
 
@@ -146,4 +150,4 @@ These are activity-based rates. They should not be described as the percentage o
 
 ## Reproducibility
 
-Install dependencies from `requirements.txt`, place the two raw CSV files in `data/raw/`, and run notebooks 01 to 05 from the `notebooks/` directory. To reproduce the separate price-band export, run the command in the root [README](../README.md) from the repository root.
+Install dependencies from `requirements.txt`, place the two raw CSV files in `data/raw/`, and run notebooks 01 to 06 from the `notebooks/` directory. Notebook 06 regenerates the monthly price-band export.

@@ -42,13 +42,13 @@ The November 1 cohort looks higher (**11.99%, 6.84%, 3.88%**). Because the data 
 
 **Business implication:** The measured unweighted mean Day 1 activity retention is about 6.4% for users first observed from Nov 8 onward. Follow up with segmented cohorts if acquisition source or device becomes available, and build purchase-based cohorts to measure repeat purchasing. These are all-event activity rates, not repeat-purchase rates, and the extract cannot distinguish truly new users from returning users.
 
-### 6. Higher-priced product-session pairs were less likely to reach cart
+### 6. Higher-priced product-session pairs were less likely to reach cart in both months
 
-In the product-within-session analysis, view-to-cart rates were **12.04%** below 5, **10.45%** from 5 to 10, **8.48%** from 10 to 20, and **5.19%** at 20 or more. Cart-to-purchase rates ranged from **15.97% to 19.06%** and did not follow the same downward pattern.
+View-to-cart rates declined across price bands in both months: from **12.51%** below 5 to **5.57%** at 20 or more in November, and from **11.43%** to **4.77%** in December. December's view-to-cart rate was lower than November's in every price band. Cart-to-purchase rates ranged from **16.04% to 18.32%** in November and **15.74% to 19.99%** in December; they did not follow the same downward pattern.
 
 **Interpretation limit:** These are unadjusted product-session rates, not session-level conversion rates. The dataset does not establish that price caused the difference; product mix, brand, availability, and other factors may differ across bands. Values are source price units, with no confirmed currency.
 
-**Business implication:** Treat the pattern as a hypothesis for a controlled product-page or pricing experiment. Measure view-to-cart and cart-to-purchase by band, while controlling or stratifying for brand, month, and product availability.
+**Business implication:** Treat the pattern as a hypothesis for a controlled product-page or pricing experiment. Measure view-to-cart and cart-to-purchase by band, while controlling or stratifying for brand and product availability.
 
 ## Data quality affects decisions
 

@@ -1,5 +1,9 @@
-price_band,viewed_product_sessions,carted_product_sessions,purchased_product_sessions,view_to_cart_pct,cart_to_purchase_pct
-1: under 5,1644965,198105,31629,12.04,15.97
-2: 5 to 10,811111,84780,13556,10.45,15.99
-3: 10 to 20,414700,35172,6704,8.48,19.06
-4: 20+,394291,20467,3819,5.19,18.66
+month,price_band,viewed_product_sessions,carted_product_sessions,purchased_product_sessions,view_to_cart_pct,cart_to_purchase_pct
+2019-11,1: under 5,919842,115116,18547,12.51,16.11
+2019-11,2: 5 to 10,434083,47027,7543,10.83,16.04
+2019-11,3: 10 to 20,221846,19516,3576,8.8,18.32
+2019-11,4: 20+,204774,11409,2027,5.57,17.77
+2019-12,1: under 5,725932,82997,13060,11.43,15.74
+2019-12,2: 5 to 10,377527,37741,5992,10.0,15.88
+2019-12,3: 10 to 20,193101,15656,3129,8.11,19.99
+2019-12,4: 20+,189741,9057,1786,4.77,19.72
