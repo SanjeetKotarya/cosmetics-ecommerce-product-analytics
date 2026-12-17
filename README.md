@@ -5,10 +5,14 @@ Product analytics project using the REES46 Cosmetics Shop event data for Novembe
 ## Project highlights
 
 - **8,169,123 events** from **681,661 distinct users** across the two source files.
-- **Session conversion:** 1,676,183 view sessions, 272,008 cart sessions, and 42,304 purchase sessions; overall view-to-purchase conversion is **2.52%**.
+- **Strict same-session funnel:** 1,676,183 view sessions, 272,008 cart sessions, and 42,304 purchase sessions (view, then cart, then purchase within one session); the strict same-session view-to-purchase rate is **2.52%**.
 - **Recorded purchase-event revenue:** 2,608,641.75 source units across 535,593 purchase events. The source does not specify a currency.
-- December recorded revenue was **29.6% lower** than November; purchase events were **33.9% lower**.
-- Daily cohort activity retention is measured through Day 30.
+- December recorded revenue was **29.6% lower** than November; purchase events were **33.9% lower** and daily average product views were **19.4% lower**.
+- **Activity retention for users first observed from Nov 8 onward:** unweighted cohort means are **6.44% on Day 1 (53 cohorts), 1.86% on Day 7 (47), and 0.83% on Day 30 (24)**. These are not verified new-customer retention rates; the extract has no acquisition date. See the chart below.
+
+![Dashboard](docs/dashboard.png)
+
+![Retention by cohort date](docs/retention_warmup.png)
 
 See the [project report](reports/PROJECT_REPORT.md) for methods and limitations and [business insights](reports/BUSINESS_INSIGHTS.md) for the findings and suggested follow-up.
 
@@ -23,7 +27,9 @@ See the [project report](reports/PROJECT_REPORT.md) for methods and limitations 
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_funnel_analysis.ipynb
 │   ├── 03_retention_analysis.ipynb
-│   └── 04_product_performance_analysis.ipynb
+│   ├── 04_product_performance_analysis.ipynb
+│   └── 05_validation_checks.ipynb  # data-quality checks to run on the raw files
+├── docs/                          # dashboard and chart images used in this README
 ├── PowerBi/
 │   └── dashboard.pbix
 ├── reports/
@@ -59,22 +65,25 @@ The source is identified in the dashboard as **REES46 E-commerce Events History 
    jupyter lab
    ```
 
-6. Run the notebooks in order: data exploration, funnel analysis, retention analysis, then product performance. The analysis notebooks export CSVs to `data/processed/`.
+6. Run the notebooks in order: data exploration, funnel analysis, retention analysis, product performance, then validation checks. The analysis notebooks export CSVs to `data/processed/`.
 7. Open `PowerBi/dashboard.pbix` in Power BI Desktop to view the dashboard. The report uses the processed exports; refresh or reconfigure data sources as needed for your local setup.
 
 ## Metric definitions
 
-- **Funnel:** A qualifying session has a product view; the cart stage requires a later cart event; purchase requires a later purchase event. Rates use view sessions or cart sessions as the relevant denominator.
-- **Retention:** Cohort date is each user's first observed activity date in the two-month extract. Subsequent activity includes any event type, not purchases alone. Retention is therefore **activity retention**, not repeat-purchase retention.
+- **Funnel (strict, same-session):** A session is a `(user_id, user_session)` pair. It qualifies as *view* with a product view, as *cart* only if a cart event follows the first view, and as *purchase* only if a purchase follows that cart, all in the same session. Rates use view sessions or cart sessions as the denominator.
+- **Retention:** Cohort date is each user's first observed activity date in the two-month extract. Subsequent activity includes any event type, not purchases alone. Retention is therefore **activity retention**, not repeat-purchase retention. Results for cohorts from Nov 8 onward are shown as a sensitivity analysis for possible left-censoring in the first week; the data cannot identify which users are genuinely new.
 - **Revenue:** Sum of recorded `price` values on purchase events. The source does not provide a confirmed currency or a quantity field, so this should not be interpreted as verified GMV, order value, or units sold.
 - **Monthly buyers:** `unique_buyers` is distinct users within each month. Summing monthly values double-counts users active in both months.
 - **Daily sales export:** `daily_sales.csv` contains monthly averages of daily metrics, not one row per day.
 
 ## Limitations
 
+- **Funnel caveat:** the funnel counts only a view → cart → purchase sequence within the same user-session pair. The 2.52% is a strict same-session rate, not a measured cross-session or overall customer conversion rate. Purchases that do not meet the sequence have not yet been attributed to cross-session behavior or another cause.
+- **Retention observation window:** the extract starts on Nov 1, so first-observed cohorts may include returning customers whose earlier activity is outside the data. Nov 8 onward is a sensitivity window, not a verified new-user population. Retention rates are unweighted cohort means and use different numbers of mature cohorts at each horizon.
+- **Full-data validation:** all 8,169,123 raw events were checked. Exact full-row matches were found, including 258 purchase rows (0.05%); excluding those matches would reduce recorded purchase revenue by 1,113.53 source units. These rows are not automatically removed because identical records alone do not prove an ingestion error. Product views also declined (2,076,132 in November and 1,728,331 in December), while `bpw.style`'s 20,000 purchase events span 61 dates rather than forming a one-day cap. See `notebooks/05_validation_checks.ipynb` for all results.
 - Category metadata is present on only **1.25%** of purchase events; brand metadata is present on **57.13%**. Category comparisons are consequently highly incomplete, and brand rankings cover only events with a recorded brand.
 - The observation period is only two months, limiting long-term retention and trend conclusions.
-- A lower December total is an observed difference, not evidence of its cause. Marketing, seasonality, stock, and data-collection changes are not evaluated here.
+- A lower December total is an observed difference, not evidence of its cause. Daily average recorded views and revenue both declined; marketing, seasonality, stock, and data-collection changes are not evaluated here.
 - The funnel reports session-level progression, not a causal explanation for abandonment.
 - The Power BI file and processed exports are retained in the project; review source-data terms before publishing any artifacts that contain or reproduce data.
 

@@ -2,17 +2,23 @@
 
 ## Executive takeaways
 
-### 1. The largest observed funnel loss is before cart
+### 1. Both funnel steps lose about 84% of sessions
 
-Of **1,676,183** sessions with a product view, **272,008** reached a cart (**16.23%**). Of cart sessions, **42,304** later reached purchase (**15.55%**). Overall view-to-purchase conversion was **2.52%**.
+Of **1,676,183** sessions with a product view, **272,008** reached a cart (**16.23%**, so 83.8% were lost). Of cart sessions, **42,304** later reached purchase in the same session (**15.55%**, so 84.4% were lost). The strict same-session view-to-purchase rate was **2.52%**.
 
-**Business implication:** The view-to-cart step is the largest opportunity indicated by the funnel. Investigate product-page engagement, stock availability, price clarity, and traffic quality. The event data shows where the drop occurs, not its cause.
+In absolute terms, view-to-cart loses far more sessions (about 1.40M vs 0.23M). In percentage terms the two steps are nearly equal. Because the ratios are so close, a one-point gain at either step is worth about the same: roughly **+2,600 to +2,700 purchase sessions** over the two months (about +6%), assuming the other step's rate stays unchanged.
+
+**Caveat:** this funnel counts only purchases that follow a qualifying view and cart in the same user-session pair. November's analysis reports 31,524 distinct buyers and 15,234 users meeting that strict sequence. The difference does not prove that carts were built in earlier sessions; cross-session attribution and other event paths have not yet been measured. Report 2.52% as a strict same-session rate, not as overall conversion or a proven lower bound.
+
+**Business implication:** Choose the step to work on by how cheaply it can be tested (product-page changes, cart reminders, checkout friction), not by assuming view-to-cart is the bigger problem. The event data shows where sessions drop, not why.
 
 ### 2. December was weaker than November across the main volume measures
 
 December recorded **1,077,624.85** source units of purchase-event revenue, down **29.6%** from November's **1,531,016.90**. Purchase events declined **33.9%**, from **322,417** to **213,176**. Monthly distinct buyers declined **18.8%**, from **31,524** to **25,613**.
 
-Average daily revenue also declined from **51,033.90** to **34,762.09**, so the difference is not explained only by December having one more calendar day.
+Average daily revenue also declined from **51,033.90** to **34,762.09** (**−31.9%**), so the difference is not explained only by December having one more calendar day. Average daily product views fell **19.4%** (69,204 to 55,753), indicating that lower recorded view volume coincided with the revenue decline.
+
+**Interpretation limit:** the lower view volume may have contributed to the sales decline, but it does not explain the full revenue change or prove a cause. The comparison uses recorded event counts, not a fully attributed acquisition or conversion funnel. Promotions, inventory, and tracking changes remain untested.
 
 **Business implication:** Compare daily performance with promotion, inventory, pricing, and data-collection records before drawing a causal conclusion. The current analysis has no marketing or stock variables with which to explain the decline.
 
@@ -28,11 +34,13 @@ Average purchase-event price increased from **4.75** in November to **5.06** in 
 
 **Business implication:** Revenue and event volume answer different questions. Consider reviewing high-revenue products and high-frequency products separately. Product IDs are not product names, so business-facing interpretation needs a trusted catalog mapping.
 
-### 5. Early activity retention declines quickly
+### 5. Activity retention is low for users first observed after the initial week
 
-For the November 1 activity cohort, retention was **11.99%** on Day 1, **6.84%** on Day 7, and **3.88%** on Day 30.
+Across cohorts first observed from November 8 onward, unweighted mean activity retention was **6.44% on Day 1 (53 cohorts), 1.86% on Day 7 (47), and 0.83% on Day 30 (24)** (medians 6.36%, 1.77%, and 0.79%). The number of cohorts differs by horizon because later cohorts lack a complete observation window.
 
-**Business implication:** Follow up with segmented cohorts and more recent data to determine whether early return behavior varies by acquisition source, product, or customer type. These are all-event activity rates, not repeat-purchase rates.
+The November 1 cohort looks higher (**11.99%, 6.84%, 3.88%**). Because the data starts on Nov 1, early first-observed users may include existing customers whose earlier activity is outside the extract; acquisition status is unavailable. Day 1 retention falls to 6.36% by Nov 8, then fluctuates with a mild downward drift later in the period. Excluding Nov 1-7 is a sensitivity analysis, not a verified new-customer cohort definition.
+
+**Business implication:** The measured unweighted mean Day 1 activity retention is about 6.4% for users first observed from Nov 8 onward. Follow up with segmented cohorts if acquisition source or device becomes available, and build purchase-based cohorts to measure repeat purchasing. These are all-event activity rates, not repeat-purchase rates, and the extract cannot distinguish truly new users from returning users.
 
 ## Data quality affects decisions
 
@@ -40,11 +48,15 @@ For the November 1 activity cohort, retention was **11.99%** on Day 1, **6.84%**
 - Brand metadata is present for **57.13%** of purchase events. Brand rankings describe the branded subset, not every purchase event.
 - Revenue uses recorded event prices; currency is unspecified and quantity/order data is not part of this calculation.
 - Monthly buyer counts overlap, so adding them does not produce unique customers for the two-month period.
+- Full-row comparisons found 258 exact purchase-row matches (0.05% of purchase events) and 392,388 exact `remove_from_cart` row matches (24.68% of those events). Excluding exact purchase matches changes recorded revenue by 1,113.53 source units. Identical event fields do not prove that records are ingestion errors, so they have not been removed.
+- The strict same-session funnel excludes any purchase that does not meet its view → cart → purchase sequence. The reasons for unmatched purchase sessions, including whether they were cross-session, are not yet established.
+- Of 65,293 purchase sessions, 42,304 (64.8%) met the strict sequence; 16,328 had no view, 6,292 had no cart after the first view, and 369 had no purchase after a qualifying cart. These paths describe same-session events only.
 
 ## Recommended next steps
 
-1. Improve category and brand metadata coverage; quantify coverage in any business-facing report.
-2. Add device, traffic-source, inventory, and promotion context to investigate funnel and monthly changes.
-3. Build purchase-based cohorts if the retention KPI is intended to mean repeat purchasing.
-4. Validate event-level price against order-level revenue and quantity data before using financial labels.
-5. Track funnel conversion and retention over more months to distinguish persistent patterns from short-term variation.
+1. Investigate the exact-row matches against source/export behavior before deciding whether any records should be excluded.
+2. Improve category and brand metadata coverage; quantify coverage in any business-facing report.
+3. Add device, traffic-source, inventory, and promotion context to investigate funnel and monthly changes.
+4. Build purchase-based cohorts if the retention KPI is intended to mean repeat purchasing.
+5. Validate event-level price against order-level revenue and quantity data before using financial labels.
+6. Track funnel conversion and retention over more months to distinguish persistent patterns from short-term variation.
